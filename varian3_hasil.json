@@ -1,0 +1,53 @@
+{
+  "varian": 3,
+  "nama": "Pemilihan Fitur",
+  "anggota": "(Maddinatul Dzahra Aulia Gusman, 2488010058)",
+  "fitur_numerik": [
+    "G2",
+    "G1",
+    "failures",
+    "studytime",
+    "Medu"
+  ],
+  "fitur_kategorik": [
+    "school",
+    "sex",
+    "address",
+    "famsize",
+    "Pstatus",
+    "Mjob",
+    "Fjob",
+    "reason",
+    "guardian",
+    "schoolsup",
+    "famsup",
+    "paid",
+    "activities",
+    "nursery",
+    "higher",
+    "internet",
+    "romantic"
+  ],
+  "baris_latih": 519,
+  "mae": 0.760626005691551,
+  "rmse": 1.201480887742284,
+  "r2": 0.8519689942658626,
+  "r2_latih": 0.8552210199749892,
+  "cv_rata": 0.8411860083246581,
+  "cv_simpangan": 0.04353910200430257,
+  "sidik_jari_uji": "fad6fd4259c5cbe30f8cc3080143cd7e133c578d2bfe00f27a7ab15c2c17f031",
+  "ambang_korelasi": 0.24,
+  "numerik_dibuang": [
+    "age",
+    "Fedu",
+    "traveltime",
+    "famrel",
+    "freetime",
+    "goout",
+    "Dalc",
+    "Walc",
+    "health",
+    "absences"
+  ],
+  "catatan": "Fitur numerik disaring pada ambang korelasi 0.24, kolom kategorik ditambahkan lewat one-hot."
+}
