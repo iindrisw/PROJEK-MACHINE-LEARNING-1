@@ -1,0 +1,158 @@
+{
+  "varian_terpilih": 1,
+  "nama_varian": "Dasar",
+  "anggota": "(Indri Setiawati, 2488010077)",
+  "mae": 0.7348086550074664,
+  "rmse": 1.1664402826147429,
+  "r2": 0.860477588128216,
+  "r2_garis_dasar": -0.032159804579835916,
+  "sidik_jari_uji": "fad6fd4259c5cbe30f8cc3080143cd7e133c578d2bfe00f27a7ab15c2c17f031",
+  "penskalaan_mengubah_prediksi": false,
+  "perbandingan_varian": [
+    {
+      "varian": "Garis dasar (rata-rata)",
+      "MAE": 2.3946050096339113,
+      "RMSE": 3.1725903070595547,
+      "R2": -0.032159804579835916
+    },
+    {
+      "varian": "Dasar",
+      "MAE": 0.7348086550074664,
+      "RMSE": 1.1664402826147429,
+      "R2": 0.860477588128216
+    },
+    {
+      "varian": "Perlakuan Data",
+      "MAE": 0.8053248409506903,
+      "RMSE": 1.226954754644252,
+      "R2": 0.8456253264965904
+    },
+    {
+      "varian": "Pemilihan Fitur",
+      "MAE": 0.760626005691551,
+      "RMSE": 1.201480887742284,
+      "R2": 0.8519689942658626
+    }
+  ],
+  "rincian_varian": {
+    "1": {
+      "varian": 1,
+      "nama": "Dasar",
+      "anggota": "(Indri Setiawati, 2488010077)",
+      "fitur_numerik": [
+        "age",
+        "Medu",
+        "Fedu",
+        "traveltime",
+        "studytime",
+        "failures",
+        "famrel",
+        "freetime",
+        "goout",
+        "Dalc",
+        "Walc",
+        "health",
+        "absences",
+        "G1",
+        "G2"
+      ],
+      "fitur_kategorik": [],
+      "baris_latih": 519,
+      "mae": 0.7348086550074664,
+      "rmse": 1.1664402826147429,
+      "r2": 0.860477588128216,
+      "r2_latih": 0.8484371718850093,
+      "cv_rata": 0.842710054156434,
+      "cv_simpangan": 0.047291234667831174,
+      "sidik_jari_uji": "fad6fd4259c5cbe30f8cc3080143cd7e133c578d2bfe00f27a7ab15c2c17f031",
+      "catatan": "Seluruh fitur numerik apa adanya, imputasi median, tanpa penskalaan dan tanpa kolom kategorik."
+    },
+    "2": {
+      "varian": 2,
+      "nama": "Perlakuan Data",
+      "anggota": "(Euis Fahira Yuningsih, 2488010055)",
+      "fitur_numerik": [
+        "age",
+        "Medu",
+        "Fedu",
+        "traveltime",
+        "studytime",
+        "failures",
+        "famrel",
+        "freetime",
+        "goout",
+        "Dalc",
+        "Walc",
+        "health",
+        "absences",
+        "G1",
+        "G2"
+      ],
+      "fitur_kategorik": [],
+      "baris_latih": 316,
+      "mae": 0.8053248409506903,
+      "rmse": 1.226954754644252,
+      "r2": 0.8456253264965904,
+      "r2_latih": 0.8344702614115714,
+      "cv_rata": 0.8224803987085864,
+      "cv_simpangan": 0.04609107926240133,
+      "sidik_jari_uji": "fad6fd4259c5cbe30f8cc3080143cd7e133c578d2bfe00f27a7ab15c2c17f031",
+      "baris_dibuang": 203,
+      "persen_dibuang": 39.11,
+      "catatan": "Pencilan IQR dibuang dari data latih (203 baris, 39.1%), lalu fitur numerik diskalakan."
+    },
+    "3": {
+      "varian": 3,
+      "nama": "Pemilihan Fitur",
+      "anggota": "(Maddinatul Dzahra Aulia Gusman, 2488010058)",
+      "fitur_numerik": [
+        "G2",
+        "G1",
+        "failures",
+        "studytime",
+        "Medu"
+      ],
+      "fitur_kategorik": [
+        "school",
+        "sex",
+        "address",
+        "famsize",
+        "Pstatus",
+        "Mjob",
+        "Fjob",
+        "reason",
+        "guardian",
+        "schoolsup",
+        "famsup",
+        "paid",
+        "activities",
+        "nursery",
+        "higher",
+        "internet",
+        "romantic"
+      ],
+      "baris_latih": 519,
+      "mae": 0.760626005691551,
+      "rmse": 1.201480887742284,
+      "r2": 0.8519689942658626,
+      "r2_latih": 0.8552210199749892,
+      "cv_rata": 0.8411860083246581,
+      "cv_simpangan": 0.04353910200430257,
+      "sidik_jari_uji": "fad6fd4259c5cbe30f8cc3080143cd7e133c578d2bfe00f27a7ab15c2c17f031",
+      "ambang_korelasi": 0.24,
+      "numerik_dibuang": [
+        "age",
+        "Fedu",
+        "traveltime",
+        "famrel",
+        "freetime",
+        "goout",
+        "Dalc",
+        "Walc",
+        "health",
+        "absences"
+      ],
+      "catatan": "Fitur numerik disaring pada ambang korelasi 0.24, kolom kategorik ditambahkan lewat one-hot."
+    }
+  }
+}

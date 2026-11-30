@@ -1,0 +1,32 @@
+{
+  "varian": 1,
+  "nama": "Dasar",
+  "anggota": "(Indri Setiawati, 2488010077)",
+  "fitur_numerik": [
+    "age",
+    "Medu",
+    "Fedu",
+    "traveltime",
+    "studytime",
+    "failures",
+    "famrel",
+    "freetime",
+    "goout",
+    "Dalc",
+    "Walc",
+    "health",
+    "absences",
+    "G1",
+    "G2"
+  ],
+  "fitur_kategorik": [],
+  "baris_latih": 519,
+  "mae": 0.7348086550074664,
+  "rmse": 1.1664402826147429,
+  "r2": 0.860477588128216,
+  "r2_latih": 0.8484371718850093,
+  "cv_rata": 0.842710054156434,
+  "cv_simpangan": 0.047291234667831174,
+  "sidik_jari_uji": "fad6fd4259c5cbe30f8cc3080143cd7e133c578d2bfe00f27a7ab15c2c17f031",
+  "catatan": "Seluruh fitur numerik apa adanya, imputasi median, tanpa penskalaan dan tanpa kolom kategorik."
+}
