@@ -1,0 +1,231 @@
+{
+  "judul_aplikasi": "Prediksi Nilai Akhir Siswa (G3)",
+  "target": "G3",
+  "label_target": "Nilai akhir siswa (G3)",
+  "satuan_target": "poin (skala 0-20)",
+  "kolom_numerik": [
+    "age",
+    "Medu",
+    "Fedu",
+    "traveltime",
+    "studytime",
+    "failures",
+    "famrel",
+    "freetime",
+    "goout",
+    "Dalc",
+    "Walc",
+    "health",
+    "absences",
+    "G1",
+    "G2"
+  ],
+  "kolom_kategorik": [
+    "school",
+    "sex",
+    "address",
+    "famsize",
+    "Pstatus",
+    "Mjob",
+    "Fjob",
+    "reason",
+    "guardian",
+    "schoolsup",
+    "famsup",
+    "paid",
+    "activities",
+    "nursery",
+    "higher",
+    "internet",
+    "romantic"
+  ],
+  "kategori_opsi": {
+    "school": [
+      "GP",
+      "MS"
+    ],
+    "sex": [
+      "F",
+      "M"
+    ],
+    "address": [
+      "R",
+      "U"
+    ],
+    "famsize": [
+      "GT3",
+      "LE3"
+    ],
+    "Pstatus": [
+      "A",
+      "T"
+    ],
+    "Mjob": [
+      "at_home",
+      "health",
+      "other",
+      "services",
+      "teacher"
+    ],
+    "Fjob": [
+      "at_home",
+      "health",
+      "other",
+      "services",
+      "teacher"
+    ],
+    "reason": [
+      "course",
+      "home",
+      "other",
+      "reputation"
+    ],
+    "guardian": [
+      "father",
+      "mother",
+      "other"
+    ],
+    "schoolsup": [
+      "no",
+      "yes"
+    ],
+    "famsup": [
+      "no",
+      "yes"
+    ],
+    "paid": [
+      "no",
+      "yes"
+    ],
+    "activities": [
+      "no",
+      "yes"
+    ],
+    "nursery": [
+      "no",
+      "yes"
+    ],
+    "higher": [
+      "no",
+      "yes"
+    ],
+    "internet": [
+      "no",
+      "yes"
+    ],
+    "romantic": [
+      "no",
+      "yes"
+    ]
+  },
+  "rentang_numerik": {
+    "age": {
+      "min": 15.0,
+      "max": 22.0,
+      "median": 17.0,
+      "bulat": true
+    },
+    "Medu": {
+      "min": 0.0,
+      "max": 4.0,
+      "median": 2.0,
+      "bulat": true
+    },
+    "Fedu": {
+      "min": 0.0,
+      "max": 4.0,
+      "median": 2.0,
+      "bulat": true
+    },
+    "traveltime": {
+      "min": 1.0,
+      "max": 4.0,
+      "median": 1.0,
+      "bulat": true
+    },
+    "studytime": {
+      "min": 1.0,
+      "max": 4.0,
+      "median": 2.0,
+      "bulat": true
+    },
+    "failures": {
+      "min": 0.0,
+      "max": 3.0,
+      "median": 0.0,
+      "bulat": true
+    },
+    "famrel": {
+      "min": 1.0,
+      "max": 5.0,
+      "median": 4.0,
+      "bulat": true
+    },
+    "freetime": {
+      "min": 1.0,
+      "max": 5.0,
+      "median": 3.0,
+      "bulat": true
+    },
+    "goout": {
+      "min": 1.0,
+      "max": 5.0,
+      "median": 3.0,
+      "bulat": true
+    },
+    "Dalc": {
+      "min": 1.0,
+      "max": 5.0,
+      "median": 1.0,
+      "bulat": true
+    },
+    "Walc": {
+      "min": 1.0,
+      "max": 5.0,
+      "median": 2.0,
+      "bulat": true
+    },
+    "health": {
+      "min": 1.0,
+      "max": 5.0,
+      "median": 4.0,
+      "bulat": true
+    },
+    "absences": {
+      "min": 0.0,
+      "max": 32.0,
+      "median": 2.0,
+      "bulat": true
+    },
+    "G1": {
+      "min": 0.0,
+      "max": 18.0,
+      "median": 11.0,
+      "bulat": true
+    },
+    "G2": {
+      "min": 0.0,
+      "max": 19.0,
+      "median": 11.0,
+      "bulat": true
+    }
+  },
+  "label_kolom": {
+    "G1": "Nilai ujian evaluasi periode 1 (0-20)",
+    "G2": "Nilai ujian evaluasi periode 2 (0-20)",
+    "studytime": "Waktu belajar mandiri per minggu (skala 1-4)",
+    "absences": "Jumlah ketidakhadiran / alpa (hari)",
+    "failures": "Jumlah riwayat gagal kelas sebelumnya",
+    "Medu": "Tingkat pendidikan ibu (skala 0-4)",
+    "address": "Tipe tempat tinggal (U: Urban, R: Rural)",
+    "higher": "Minat melanjutkan pendidikan tinggi (yes/no)"
+  },
+  "metrik_uji": {
+    "mae": 0.7348086550074664,
+    "rmse": 1.1664402826147429,
+    "r2": 0.860477588128216
+  },
+  "sumber_dataset": "https://www.kaggle.com/datasets/larsen0966/student-performance-data-set",
+  "versi_sklearn": "1.9.1",
+  "tanggal_latih": "2026-12-01"
+}
