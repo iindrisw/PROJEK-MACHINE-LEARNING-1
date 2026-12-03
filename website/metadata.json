@@ -1,5 +1,5 @@
 {
-  "judul_aplikasi": "Prediksi Nilai Akhir Siswa (G3)",
+  "judul_aplikasi": "Prediksi Nilai Akhir Siswa (G3) — Varian 1 (Dasar)",
   "target": "G3",
   "label_target": "Nilai akhir siswa (G3)",
   "satuan_target": "poin (skala 0-20)",
@@ -20,104 +20,8 @@
     "G1",
     "G2"
   ],
-  "kolom_kategorik": [
-    "school",
-    "sex",
-    "address",
-    "famsize",
-    "Pstatus",
-    "Mjob",
-    "Fjob",
-    "reason",
-    "guardian",
-    "schoolsup",
-    "famsup",
-    "paid",
-    "activities",
-    "nursery",
-    "higher",
-    "internet",
-    "romantic"
-  ],
-  "kategori_opsi": {
-    "school": [
-      "GP",
-      "MS"
-    ],
-    "sex": [
-      "F",
-      "M"
-    ],
-    "address": [
-      "R",
-      "U"
-    ],
-    "famsize": [
-      "GT3",
-      "LE3"
-    ],
-    "Pstatus": [
-      "A",
-      "T"
-    ],
-    "Mjob": [
-      "at_home",
-      "health",
-      "other",
-      "services",
-      "teacher"
-    ],
-    "Fjob": [
-      "at_home",
-      "health",
-      "other",
-      "services",
-      "teacher"
-    ],
-    "reason": [
-      "course",
-      "home",
-      "other",
-      "reputation"
-    ],
-    "guardian": [
-      "father",
-      "mother",
-      "other"
-    ],
-    "schoolsup": [
-      "no",
-      "yes"
-    ],
-    "famsup": [
-      "no",
-      "yes"
-    ],
-    "paid": [
-      "no",
-      "yes"
-    ],
-    "activities": [
-      "no",
-      "yes"
-    ],
-    "nursery": [
-      "no",
-      "yes"
-    ],
-    "higher": [
-      "no",
-      "yes"
-    ],
-    "internet": [
-      "no",
-      "yes"
-    ],
-    "romantic": [
-      "no",
-      "yes"
-    ]
-  },
+  "kolom_kategorik": [],
+  "kategori_opsi": {},
   "rentang_numerik": {
     "age": {
       "min": 15.0,
@@ -211,14 +115,21 @@
     }
   },
   "label_kolom": {
-    "G1": "Nilai ujian evaluasi periode 1 (0-20)",
-    "G2": "Nilai ujian evaluasi periode 2 (0-20)",
-    "studytime": "Waktu belajar mandiri per minggu (skala 1-4)",
-    "absences": "Jumlah ketidakhadiran / alpa (hari)",
-    "failures": "Jumlah riwayat gagal kelas sebelumnya",
-    "Medu": "Tingkat pendidikan ibu (skala 0-4)",
-    "address": "Tipe tempat tinggal (U: Urban, R: Rural)",
-    "higher": "Minat melanjutkan pendidikan tinggi (yes/no)"
+    "age": "Usia siswa (tahun)",
+    "Medu": "Tingkat pendidikan ibu (0-4)",
+    "Fedu": "Tingkat pendidikan ayah (0-4)",
+    "traveltime": "Waktu tempuh ke sekolah (1-4)",
+    "studytime": "Waktu belajar mingguan (1-4)",
+    "failures": "Jumlah riwayat gagal kelas",
+    "famrel": "Kualitas hubungan keluarga (1-5)",
+    "freetime": "Waktu luang setelah sekolah (1-5)",
+    "goout": "Frekuensi keluar bersama teman (1-5)",
+    "Dalc": "Konsumsi alkohol hari kerja (1-5)",
+    "Walc": "Konsumsi alkohol akhir pekan (1-5)",
+    "health": "Status kesehatan (1-5)",
+    "absences": "Jumlah ketidakhadiran / alpa",
+    "G1": "Nilai periode 1 (0-20)",
+    "G2": "Nilai periode 2 (0-20)"
   },
   "metrik_uji": {
     "mae": 0.7348086550074664,
@@ -227,5 +138,5 @@
   },
   "sumber_dataset": "https://www.kaggle.com/datasets/larsen0966/student-performance-data-set",
   "versi_sklearn": "1.9.1",
-  "tanggal_latih": "2026-12-01"
+  "tanggal_latih": "2026-12-03"
 }

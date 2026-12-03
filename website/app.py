@@ -1,5 +1,5 @@
 # =====================================================================
-# app.py - Aplikasi web prediksi dengan Streamlit + Tema Biru Muda & Bootstrap 5
+# app.py - Aplikasi web prediksi dengan Streamlit
 # Jalankan dengan:  streamlit run app.py
 # =====================================================================
 import json
@@ -7,124 +7,214 @@ import joblib
 import pandas as pd
 import streamlit as st
 
-st.set_page_config(
-    page_title="Prediksi Nilai Akhir Siswa (G3)",
-    layout="wide",
-    initial_sidebar_state="expanded",
-)
+st.set_page_config(page_title="Prediksi Regresi Linear", layout="centered")
 
-# ------------------------- Inject Bootstrap 5 & Custom CSS --------------------------
+# Muat Bootstrap 5 serta CSS kustom bernuansa biru penuh & sidebar biru muda elegan (tanpa emoji)
 st.markdown(
     """
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
-        /* Latar belakang utama biru muda lembut */
+        :root {
+            --blue-primary: #0d6efd;
+            --blue-vivid: #1d70f5;
+            --blue-dark: #0a58ca;
+            --blue-deep: #07336b;
+            --blue-mid: #dbeafe;
+            --blue-card: #e7f1ff;
+            --blue-sidebar-top: #e3efff;
+            --blue-sidebar-bot: #cce0ff;
+            --blue-border: #9ec5fe;
+            --blue-border-strong: #6ea8fe;
+            --text-main: #082752;
+            --text-muted: #295285;
+        }
+
+        /* Latar utama biru lembut penuh, bukan putih polos */
         .stApp {
-            background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 55%, #bae6fd 100%);
-            color: #0f172a;
+            background: linear-gradient(160deg, #cfe3ff 0%, #dfecff 48%, #cde1ff 100%);
+            color: var(--text-main);
         }
 
-        /* Styling Sidebar */
-        [data-testid="stSidebar"] {
-            background: linear-gradient(180deg, #0284c7 0%, #0369a1 100%);
+        .block-container {
+            padding-top: 2rem;
+            padding-bottom: 3rem;
+        }
+
+        /* Header biru pekat bergradasi */
+        .bs-hero {
+            background: linear-gradient(135deg, #062a5c 0%, #0a58ca 55%, #1976d2 100%);
             color: #ffffff;
-        }
-        [data-testid="stSidebar"] * {
-            color: #f8fafc !important;
-        }
-        [data-testid="stSidebar"] a {
-            color: #bae6fd !important;
-            text-decoration: none;
-        }
-
-        /* Kontainer Form Putih Bersih */
-        [data-testid="stForm"] {
-            background-color: rgba(255, 255, 255, 0.94);
-            border: 1px solid #7dd3fc;
-            border-radius: 14px;
-            padding: 1.75rem 2rem;
-            box-shadow: 0 8px 24px rgba(2, 132, 199, 0.08);
-        }
-
-        /* Label input */
-        .stNumberInput label, .stSelectbox label {
-            color: #0c4a6e !important;
-            font-weight: 600 !important;
-            font-size: 0.9rem !important;
-        }
-
-        /* Styling Input Box & Selectbox */
-        div[data-baseweb="input"] > div, div[data-baseweb="select"] > div {
-            background-color: #f8fafc !important;
-            border: 1.5px solid #bae6fd !important;
-            border-radius: 8px !important;
-            color: #0f172a !important;
-        }
-        div[data-baseweb="input"] > div:focus-within, div[data-baseweb="select"] > div:focus-within {
-            border-color: #0284c7 !important;
-            box-shadow: 0 0 0 0.2rem rgba(2, 132, 199, 0.16) !important;
-        }
-
-        /* Tombol Submit Utama */
-        div[data-testid="stFormSubmitButton"] > button {
-            background-color: #0284c7 !important;
-            color: #ffffff !important;
-            border: none !important;
-            border-radius: 10px !important;
-            padding: 0.7rem 1.75rem !important;
-            font-weight: 600 !important;
-            font-size: 1rem !important;
-            width: 100%;
-            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25) !important;
-            transition: background-color 0.2s ease, transform 0.2s ease !important;
-        }
-        div[data-testid="stFormSubmitButton"] > button:hover {
-            background-color: #0369a1 !important;
-            transform: translateY(-1px);
-        }
-
-        /* Styling Tabs */
-        .stTabs [data-baseweb="tab-list"] {
-            gap: 8px;
-            background-color: #e0f2fe;
-            padding: 6px;
-            border-radius: 10px;
-        }
-        .stTabs [data-baseweb="tab"] {
-            border-radius: 8px;
-            color: #0369a1;
-            font-weight: 600;
-            padding: 8px 16px;
-        }
-        .stTabs [aria-selected="true"] {
-            background-color: #0284c7 !important;
-            color: #ffffff !important;
-        }
-
-        /* Card Custom Bootstrap */
-        .hero-card {
-            background: linear-gradient(120deg, #0284c7 0%, #0ea5e9 100%);
-            color: #ffffff;
-            border-radius: 14px;
-            padding: 1.75rem 2rem;
+            border-radius: 16px;
+            padding: 1.85rem 2rem;
             margin-bottom: 1.5rem;
-            box-shadow: 0 8px 22px rgba(2, 132, 199, 0.15);
+            box-shadow: 0 12px 28px rgba(7, 51, 107, 0.22);
+            border: 1px solid rgba(158, 197, 254, 0.45);
         }
-        .result-card {
-            background: #ffffff;
-            border: 1px solid #bae6fd;
-            border-left: 5px solid #0284c7;
+
+        .bs-hero-badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            background: rgba(158, 197, 254, 0.22);
+            color: #e7f1ff;
+            border: 1px solid rgba(158, 197, 254, 0.4);
+            padding: 0.25rem 0.7rem;
+            border-radius: 999px;
+            margin-bottom: 0.65rem;
+        }
+
+        .bs-hero-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 0 0 0.55rem 0;
+            line-height: 1.25;
+            color: #ffffff;
+        }
+
+        .bs-hero-desc {
+            font-size: 0.96rem;
+            margin: 0;
+            color: #dcebff;
+            line-height: 1.55;
+        }
+
+        .bs-section-label {
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--blue-deep);
+            background: linear-gradient(90deg, #c8dfff 0%, #dcebff 100%);
+            border-left: 4px solid var(--blue-primary);
+            border-radius: 6px;
+            padding: 0.45rem 0.75rem;
+            margin: 0.75rem 0 1rem 0;
+        }
+
+        /* Kartu formulir bernuansa biru muda */
+        div[data-testid="stForm"] {
+            background: linear-gradient(180deg, #ebf3ff 0%, #e1eeff 100%);
+            border: 1.5px solid var(--blue-border);
+            border-radius: 16px;
+            padding: 1.45rem 1.6rem;
+            box-shadow: 0 10px 24px rgba(10, 88, 202, 0.12);
+        }
+
+        /* Input angka & selectbox bernuansa biru */
+        div[data-testid="stNumberInput"] input,
+        div[data-testid="stSelectbox"] > div > div {
+            background-color: #f4f9ff !important;
+            color: var(--text-main) !important;
+            border: 1px solid var(--blue-border-strong) !important;
+            border-radius: 8px !important;
+        }
+
+        div[data-testid="stFormSubmitButton"] > button {
+            width: 100%;
+            background: linear-gradient(90deg, #0a58ca 0%, #0d6efd 100%) !important;
+            color: #ffffff !important;
+            border: 1px solid #084298 !important;
+            border-radius: 10px !important;
+            padding: 0.65rem 1.25rem !important;
+            font-weight: 700 !important;
+            box-shadow: 0 6px 16px rgba(13, 110, 253, 0.28);
+            transition: filter 0.2s ease, transform 0.1s ease;
+        }
+
+        div[data-testid="stFormSubmitButton"] > button:hover {
+            filter: brightness(1.07);
+        }
+
+        /* Kartu hasil biru cerah beraksen biru tua */
+        .bs-result-card {
+            background: linear-gradient(135deg, #c5ddff 0%, #dbeaff 100%);
+            border: 1.5px solid var(--blue-border-strong);
+            border-left: 6px solid var(--blue-dark);
+            border-radius: 14px;
+            padding: 1.3rem 1.55rem;
+            margin-top: 1.15rem;
+            margin-bottom: 0.75rem;
+            box-shadow: 0 8px 20px rgba(10, 88, 202, 0.14);
+        }
+
+        .bs-result-label {
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 0.25rem;
+        }
+
+        .bs-result-value {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: var(--blue-deep);
+            margin: 0;
+        }
+
+        /* Kartu peringatan nilai negatif bernuansa biru-indigo elegan */
+        .bs-warn-card {
+            background: linear-gradient(135deg, #bfd8ff 0%, #d6e7ff 100%);
+            border: 1.5px solid #4d8df7;
+            border-left: 6px solid #07336b;
+            border-radius: 14px;
+            padding: 1.2rem 1.4rem;
+            margin-top: 1.15rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-main);
+            box-shadow: 0 8px 20px rgba(7, 51, 107, 0.14);
+        }
+
+        /* Expander data masukan bernuansa biru */
+        div[data-testid="stExpander"] {
+            background-color: #e3efff;
+            border: 1px solid var(--blue-border);
             border-radius: 12px;
-            padding: 1.5rem;
-            box-shadow: 0 6px 18px rgba(2, 132, 199, 0.08);
-            margin-top: 1.25rem;
         }
-        .sidebar-card {
-            background: rgba(255, 255, 255, 0.14);
-            border: 1px solid rgba(255, 255, 255, 0.22);
+
+        /* Sidebar biru muda elegan */
+        section[data-testid="stSidebar"] {
+            background: linear-gradient(180deg, var(--blue-sidebar-top) 0%, var(--blue-sidebar-bot) 100%);
+            border-right: 1.5px solid var(--blue-border);
+        }
+
+        section[data-testid="stSidebar"] * {
+            color: var(--text-main);
+        }
+
+        .bs-meta-card {
+            background: linear-gradient(135deg, #f0f6ff 0%, #dbeaff 100%);
+            border: 1px solid var(--blue-border-strong);
+            border-radius: 11px;
+            padding: 0.75rem 0.9rem;
+            margin-bottom: 0.7rem;
+            box-shadow: 0 4px 12px rgba(10, 88, 202, 0.08);
+        }
+
+        .bs-meta-title {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+        }
+
+        .bs-meta-val {
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: var(--blue-deep);
+        }
+
+        .bs-info-box {
+            background: rgba(255, 255, 255, 0.45);
+            border: 1px solid var(--blue-border);
             border-radius: 10px;
-            padding: 0.9rem 1rem;
-            margin-bottom: 0.85rem;
+            padding: 0.7rem 0.85rem;
+            margin-top: 0.4rem;
+            font-size: 0.88rem;
         }
     </style>
     """,
@@ -132,6 +222,8 @@ st.markdown(
 )
 
 
+# @st.cache_resource membuat model dimuat sekali saja, bukan setiap kali
+# pengguna menekan tombol.
 @st.cache_resource
 def muat_berkas():
     model = joblib.load("model_regresi.joblib")
@@ -148,110 +240,55 @@ def label(nama):
     return meta.get("label_kolom", {}).get(nama, nama)
 
 
-# ------------------------- Hero Banner (Bootstrap 5) --------------------------
 st.markdown(
     f"""
-    <div class="hero-card">
-        <span class="badge bg-light text-primary mb-2 px-3 py-2 rounded-pill fw-semibold">
-            Model Regresi Linear
-        </span>
-        <h1 class="fw-bold mb-2" style="font-size: 2rem;">{meta["judul_aplikasi"]}</h1>
-        <p class="mb-0" style="font-size: 1rem; opacity: 0.95;">
-            Estimasi <strong>{meta['label_target']}</strong> dalam satuan
-            <span class="badge bg-info text-dark ms-1">{meta['satuan_target']}</span>
-            berdasarkan data akademik dan latar belakang siswa.
+    <div class="bs-hero">
+        <div class="bs-hero-badge">Model Regresi Linear</div>
+        <h1 class="bs-hero-title">{meta["judul_aplikasi"]}</h1>
+        <p class="bs-hero-desc">
+            Aplikasi ini memperkirakan <strong>{meta["label_target"]}</strong>
+            dalam satuan {meta["satuan_target"]} menggunakan model Regresi Linear
+            yang dilatih pada data publik Kaggle.
         </p>
     </div>
     """,
     unsafe_allow_html=True,
 )
 
-# ------------------------- Formulir Masukan (Dikelompokkan per Tab) --------------------------
-grup_akademik = [
-    "G1", "G2", "studytime", "failures", "absences",
-    "schoolsup", "paid", "higher", "activities", "nursery"
-]
-grup_keluarga = [
-    "Medu", "Fedu", "Mjob", "Fjob", "guardian",
-    "famsize", "Pstatus", "famrel", "famsup"
-]
-grup_pribadi = [
-    "school", "sex", "age", "address", "traveltime",
-    "reason", "internet", "romantic", "freetime", "goout",
-    "Dalc", "Walc", "health"
-]
+# ------------------------- Formulir masukan --------------------------
+with st.form("formulir_prediksi"):
+    st.markdown('<div class="bs-section-label">Masukkan data</div>', unsafe_allow_html=True)
+    masukan = {}
 
-
-def render_input(nama, masukan_dict):
-    if nama in meta["kolom_numerik"]:
+    for nama in meta["kolom_numerik"]:
         batas = meta["rentang_numerik"][nama]
         if batas.get("bulat"):
-            masukan_dict[nama] = st.number_input(
+            masukan[nama] = st.number_input(
                 label=label(nama),
                 min_value=int(batas["min"]),
                 max_value=int(batas["max"]),
                 value=int(batas["median"]),
                 step=1,
-                key=f"num_{nama}",
             )
         else:
-            masukan_dict[nama] = st.number_input(
+            masukan[nama] = st.number_input(
                 label=label(nama),
                 min_value=float(batas["min"]),
                 max_value=float(batas["max"]),
                 value=float(batas["median"]),
                 step=0.1,
                 format="%.2f",
-                key=f"num_{nama}",
             )
-    elif nama in meta["kolom_kategorik"]:
-        masukan_dict[nama] = st.selectbox(
+
+    for nama in meta["kolom_kategorik"]:
+        masukan[nama] = st.selectbox(
             label=label(nama),
             options=meta["kategori_opsi"][nama],
-            key=f"kat_{nama}",
         )
 
+    tombol = st.form_submit_button("Hitung prediksi")
 
-with st.form("formulir_prediksi"):
-    st.markdown(
-        """
-        <div class="d-flex align-items-center justify-content-between mb-3">
-            <h4 class="fw-bold text-primary mb-0">Formulir Data Siswa</h4>
-            <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2">32 Parameter</span>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
-    masukan = {}
-    tab1, tab2, tab3 = st.tabs([
-        "Nilai & Akademik",
-        "Latar Belakang Keluarga",
-        "Profil & Gaya Hidup"
-    ])
-
-    with tab1:
-        cols1 = st.columns(2)
-        for idx, nama in enumerate(grup_akademik):
-            with cols1[idx % 2]:
-                render_input(nama, masukan)
-
-    with tab2:
-        cols2 = st.columns(2)
-        for idx, nama in enumerate(grup_keluarga):
-            with cols2[idx % 2]:
-                render_input(nama, masukan)
-
-    with tab3:
-        cols3 = st.columns(2)
-        for idx, nama in enumerate(grup_pribadi):
-            with cols3[idx % 2]:
-                render_input(nama, masukan)
-
-    st.markdown("<br>", unsafe_allow_html=True)
-    tombol = st.form_submit_button("Hitung Prediksi")
-
-# ------------------------- Proses Prediksi ---------------------------
+# ------------------------- Proses prediksi ---------------------------
 if tombol:
     urutan = meta["kolom_numerik"] + meta["kolom_kategorik"]
     baris = pd.DataFrame([masukan])[urutan]
@@ -259,76 +296,88 @@ if tombol:
     hasil = float(model.predict(baris)[0])
     mae = meta["metrik_uji"]["mae"]
 
+    # Regresi Linear tidak dibatasi: pada kombinasi masukan ekstrem ia dapat
+    # menghasilkan nilai negatif, padahal target tidak mungkin negatif.
+    # Nilai negatif ditampilkan sebagai peringatan, bukan disembunyikan.
     if hasil < 0:
         st.markdown(
             f"""
-            <div class="alert alert-warning border-warning rounded-3 mt-4 p-4" role="alert">
-                <h5 class="alert-heading fw-bold">Peringatan Nilai Ekstrem</h5>
-                <p class="mb-2">
-                    Model menghasilkan nilai negatif (<strong>{hasil:,.2f} {meta['satuan_target']}</strong>).
-                    Regresi Linear tidak memiliki batas bawah, sehingga kombinasi masukan ekstrem dapat keluar dari rentang wajar.
-                </p>
-                <hr>
-                <p class="mb-0 small">Perlakukan hasil ini sebagai <em>"mendekati nilai terendah (0)"</em>, bukan angka sahih.</p>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
-    else:
-        persentase = min(max((hasil / 20.0) * 100, 0), 100)
-        st.markdown(
-            f"""
-            <div class="result-card">
-                <div class="row align-items-center">
-                    <div class="col-md-8">
-                        <span class="badge bg-info text-dark mb-2">Hasil Prediksi</span>
-                        <h3 class="fw-bold text-primary mb-1">
-                            {hasil:,.2f} <span class="fs-5 text-secondary fw-normal">{meta['satuan_target']}</span>
-                        </h3>
-                        <p class="text-muted small mb-0">
-                            Rata-rata kesalahan model (MAE): <strong>±{mae:,.2f} {meta['satuan_target']}</strong>.
-                            Angka ini merupakan estimasi statistik, bukan kepastian mutlak.
-                        </p>
-                    </div>
-                    <div class="col-md-4 mt-3 mt-md-0">
-                        <div class="small fw-semibold text-secondary mb-1">Skor Relatif ({persentase:.1f}%)</div>
-                        <div class="progress" style="height: 12px; border-radius: 8px;">
-                            <div class="progress-bar bg-info" role="progressbar" style="width: {persentase}%;"></div>
-                        </div>
-                    </div>
+            <div class="bs-warn-card">
+                <div class="fw-bold mb-1">Peringatan Nilai Negatif</div>
+                <div>
+                    Model menghasilkan nilai negatif ({hasil:,.2f}
+                    {meta["satuan_target"]}). Regresi Linear tidak memiliki batas bawah,
+                    sehingga kombinasi masukan yang ekstrem dapat keluar dari rentang
+                    yang masuk akal. Perlakukan hasil ini sebagai 'mendekati nilai
+                    terendah', bukan sebagai angka yang sahih.
                 </div>
             </div>
             """,
             unsafe_allow_html=True,
         )
+    else:
+        st.markdown(
+            f"""
+            <div class="bs-result-card">
+                <div class="bs-result-label">Perkiraan {meta["label_target"]}</div>
+                <div class="bs-result-value">{hasil:,.2f} {meta["satuan_target"]}</div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
 
-    st.markdown("<br>", unsafe_allow_html=True)
-    with st.expander("Lihat rincian data yang dikirim ke model"):
+    st.caption(
+        f"Rata-rata kesalahan model pada data uji adalah "
+        f"±{mae:,.2f} {meta['satuan_target']} (MAE). "
+        "Angka di atas adalah perkiraan, bukan kepastian, dan bukan nasihat keuangan."
+    )
+
+    with st.expander("Lihat data yang dikirim ke model"):
         st.dataframe(baris, use_container_width=True)
 
-# ------------------------- Informasi Model (Sidebar) ---------------------------
+# ------------------------- Informasi model ---------------------------
 with st.sidebar:
+    st.markdown('<div class="bs-section-label">Tentang model</div>', unsafe_allow_html=True)
+
+    col1, col2 = st.columns(2)
+    with col1:
+        st.markdown(
+            f"""
+            <div class="bs-meta-card">
+                <div class="bs-meta-title">R² Uji</div>
+                <div class="bs-meta-val">{meta["metrik_uji"]["r2"]:.4f}</div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+    with col2:
+        st.markdown(
+            f"""
+            <div class="bs-meta-card">
+                <div class="bs-meta-title">MAE</div>
+                <div class="bs-meta-val">{meta["metrik_uji"]["mae"]:,.2f}</div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
     st.markdown(
         f"""
-        <h4 class="fw-bold mb-3">Informasi Model</h4>
-        <div class="sidebar-card">
-            <div class="small" style="opacity: 0.8;">Akurasi (R² Data Uji)</div>
-            <div class="fs-4 fw-bold">{meta['metrik_uji']['r2']:.4f}</div>
+        <div class="bs-meta-card">
+            <div class="bs-meta-title">RMSE</div>
+            <div class="bs-meta-val">{meta["metrik_uji"]["rmse"]:,.2f} {meta["satuan_target"]}</div>
         </div>
-        <div class="sidebar-card">
-            <div class="small" style="opacity: 0.8;">Mean Absolute Error (MAE)</div>
-            <div class="fs-5 fw-bold">±{meta['metrik_uji']['mae']:,.2f} poin</div>
-        </div>
-        <div class="sidebar-card">
-            <div class="small" style="opacity: 0.8;">Root Mean Squared Error (RMSE)</div>
-            <div class="fs-5 fw-bold">{meta['metrik_uji']['rmse']:,.2f} poin</div>
-        </div>
-        <hr style="border-color: rgba(255,255,255,0.25);">
-        <p class="small mb-1"><strong>Tanggal Latih:</strong> {meta['tanggal_latih']}</p>
-        <p class="small mb-3"><strong>Library:</strong> scikit-learn {meta['versi_sklearn']}</p>
-        <a href="{meta['sumber_dataset']}" target="_blank" class="btn btn-light btn-sm w-100 fw-semibold text-primary">
-            Buka Dataset Kaggle
-        </a>
         """,
         unsafe_allow_html=True,
     )
+
+    st.markdown(
+        f"""
+        <div class="bs-info-box">
+            <div><strong>Dilatih pada:</strong> {meta["tanggal_latih"]}</div>
+            <div><strong>scikit-learn:</strong> {meta["versi_sklearn"]}</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown(f"[Sumber dataset]({meta['sumber_dataset']})")
