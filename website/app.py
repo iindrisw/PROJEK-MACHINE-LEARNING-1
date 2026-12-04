@@ -3,11 +3,14 @@
 # Jalankan dengan:  streamlit run app.py
 # =====================================================================
 import json
+from pathlib import Path
 import joblib
 import pandas as pd
 import streamlit as st
 
 st.set_page_config(page_title="Prediksi Regresi Linear", layout="centered")
+
+BASE_DIR = Path(__file__).resolve().parent
 
 # Muat Bootstrap 5 serta CSS kustom bernuansa biru penuh & sidebar biru muda elegan (tanpa emoji)
 st.markdown(
@@ -226,8 +229,8 @@ st.markdown(
 # pengguna menekan tombol.
 @st.cache_resource
 def muat_berkas():
-    model = joblib.load("model_regresi.joblib")
-    with open("metadata.json", encoding="utf-8") as f:
+    model = joblib.load(BASE_DIR / "model_regresi.joblib")
+    with open(BASE_DIR / "metadata.json", encoding="utf-8") as f:
         meta = json.load(f)
     return model, meta
 
@@ -248,7 +251,7 @@ st.markdown(
         <p class="bs-hero-desc">
             Aplikasi ini memperkirakan <strong>{meta["label_target"]}</strong>
             dalam satuan {meta["satuan_target"]} menggunakan model Regresi Linear
-            yang dilatih pada data publik Kaggle.
+            yang dilatih pada data publik UCI Student Performance.
         </p>
     </div>
     """,
@@ -329,7 +332,7 @@ if tombol:
     st.caption(
         f"Rata-rata kesalahan model pada data uji adalah "
         f"±{mae:,.2f} {meta['satuan_target']} (MAE). "
-        "Angka di atas adalah perkiraan, bukan kepastian, dan bukan nasihat keuangan."
+        "Angka di atas adalah perkiraan model, bukan acuan penilaian resmi."
     )
 
     with st.expander("Lihat data yang dikirim ke model"):
